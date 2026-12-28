@@ -218,6 +218,76 @@
       "format": "Brossura",
       "edition": "",
       "note": ""
+    },
+    {
+      "id": 1798488511825,
+      "cat": "video",
+      "srcId": null,
+      "name": "La Profezia Dell'armadillo",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "",
+      "format": "Rigida",
+      "edition": "",
+      "note": ""
+    },
+    {
+      "id": 1798488531340,
+      "cat": "video",
+      "srcId": null,
+      "name": "Un Polpo Alla Gola",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "",
+      "format": "Brossura",
+      "edition": "",
+      "note": ""
+    },
+    {
+      "id": 1798488549875,
+      "cat": "video",
+      "srcId": null,
+      "name": "Ogni Maledetto Lunedì (su due)",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "",
+      "format": "Rigida",
+      "edition": "",
+      "note": ""
+    },
+    {
+      "id": 1798488591763,
+      "cat": "video",
+      "srcId": null,
+      "name": "Dodici",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "2026-12-23",
+      "format": "Rigida",
+      "edition": "",
+      "note": ""
+    },
+    {
+      "id": 1798488661131,
+      "cat": "video",
+      "srcId": null,
+      "name": "Dimentica il Mio Nome",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "2026-12-20",
+      "format": "Rigida",
+      "edition": "",
+      "note": ""
     }
   ],
   "views": [],
@@ -228,6 +298,6 @@
   "_meta": {
     "app": "niky-book-tracker",
     "build": 1,
-    "savedAt": "2026-12-28T20:07:54.789Z"
+    "savedAt": "2026-12-28T20:11:04.697Z"
   }
 }
