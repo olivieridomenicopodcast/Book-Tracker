@@ -1,0 +1,48 @@
+{
+  "video": [],
+  "manage": [
+    {
+      "id": 1798472224588,
+      "name": "Harry Potter e la Pietra Filosofale",
+      "author": "J. K. Rowling",
+      "platform": "Cartaceo",
+      "status": "playing",
+      "playing": true,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "statusAt": "2026-12-28"
+    }
+  ],
+  "binge": [],
+  "notes": [],
+  "owned": [
+    {
+      "id": 1798472218834,
+      "cat": "video",
+      "srcId": null,
+      "name": "Harry Potter e la Pietra Filosofale",
+      "author": "J. K. Rowling",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "2026-12-23",
+      "format": "Rigida",
+      "edition": "",
+      "note": ""
+    }
+  ],
+  "views": [],
+  "plays": [],
+  "goty": {},
+  "top3": {},
+  "flags": {},
+  "_meta": {
+    "app": "niky-book-tracker",
+    "build": 1,
+    "savedAt": "2026-12-28T15:38:25.946Z"
+  }
+}
