@@ -16,7 +16,8 @@
       "partners": "",
       "statusAt": "2026-12-28",
       "onlyYear": "",
-      "hoursYear": {}
+      "hoursYear": {},
+      "kind": "libro"
     }
   ],
   "binge": [],
@@ -35,7 +36,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "subcat": ""
+      "subcat": "",
+      "kind": "libro"
     },
     {
       "id": 1798487439446,
@@ -49,7 +51,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798487475013,
@@ -63,7 +66,8 @@
       "date": "",
       "format": "Brossura",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798487498694,
@@ -77,7 +81,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798487570341,
@@ -91,7 +96,8 @@
       "date": "",
       "format": "Tascabile",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798487621977,
@@ -105,7 +111,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798487719931,
@@ -119,7 +126,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798487764464,
@@ -133,7 +141,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": "Autografata da Paola a Pesaro"
+      "note": "Autografata da Paola a Pesaro",
+      "kind": "libro"
     },
     {
       "id": 1798487885578,
@@ -147,7 +156,8 @@
       "date": "",
       "format": "Brossura",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798488053075,
@@ -161,7 +171,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798488086566,
@@ -175,7 +186,8 @@
       "date": "",
       "format": "Brossura",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798488290451,
@@ -189,7 +201,8 @@
       "date": "2025-12-25",
       "format": "Brossura",
       "edition": "",
-      "note": "Regalo di Erika"
+      "note": "Regalo di Erika",
+      "kind": "libro"
     },
     {
       "id": 1798488313513,
@@ -203,7 +216,8 @@
       "date": "",
       "format": "Brossura",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798488456793,
@@ -217,7 +231,8 @@
       "date": "",
       "format": "Brossura",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "libro"
     },
     {
       "id": 1798488511825,
@@ -231,7 +246,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "fumetto"
     },
     {
       "id": 1798488531340,
@@ -245,7 +261,8 @@
       "date": "",
       "format": "Brossura",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "fumetto"
     },
     {
       "id": 1798488549875,
@@ -259,7 +276,8 @@
       "date": "",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "fumetto"
     },
     {
       "id": 1798488591763,
@@ -273,7 +291,8 @@
       "date": "2026-12-23",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "fumetto"
     },
     {
       "id": 1798488661131,
@@ -287,7 +306,8 @@
       "date": "2026-12-20",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "kind": "fumetto"
     }
   ],
   "views": [],

@@ -631,6 +631,7 @@
   ::-webkit-scrollbar-track { background:var(--bg); }
   ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:9px; }
 
+  .kind-bar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:10px 14px; background:var(--bg2); border-bottom:1px solid var(--border); }
   /* ============ RITOCCHI PER TEMA ============ */
   [data-theme="libreria"] header, [data-theme="carta"] header { border-bottom:3px double var(--border2); }
   [data-theme="libreria"] .section-title::before, [data-theme="carta"] .section-title::before { content:'❦ '; color:var(--accent2); }
@@ -703,6 +704,11 @@
   <button type="button" class="tab-btn" onclick="switchTab('goty',this);renderGoty()"><span class="tab-icon">🏆</span>BOTY</button>
   <button type="button" class="tab-btn" onclick="switchTab('notes',this)"><span class="tab-icon">📝</span>Note</button>
 </nav>
+<div class="kind-bar" id="kind-bar">
+  <button type="button" class="filter-btn" data-kind="all" onclick="setKind('all')">📚🦸 Tutto</button>
+  <button type="button" class="filter-btn" data-kind="libro" onclick="setKind('libro')">📚 Libri</button>
+  <button type="button" class="filter-btn" data-kind="fumetto" onclick="setKind('fumetto')">🦸 Fumetti &amp; Manga</button>
+</div>
 
 <main>
 
@@ -735,6 +741,7 @@
           <label>Formato</label>
           <select id="video-platform"></select>
         </div>
+        <div class="form-group" style="min-width:185px;flex:0;"><label>Tipo</label><select id="video-kind"><option value="libro">📚 Libro</option><option value="fumetto">🦸 Fumetto/Manga</option></select></div>
         <div class="form-group">
           <label>📅 Data esatta (per countdown)</label>
           <input type="date" id="video-date">
@@ -796,6 +803,7 @@
           <input type="text" id="ow-name" placeholder="es. Dune..." onkeydown="if(event.key==='Enter')addOwned()">
         </div>
         <div class="form-group" style="flex:1;min-width:160px;"><label>✍️ Autore</label><input type="text" id="ow-author" placeholder="es. Frank Herbert" onkeydown="if(event.key==='Enter')addOwned()"></div>
+        <div class="form-group" style="min-width:185px;flex:0;"><label>Tipo</label><select id="ow-kind"><option value="libro">📚 Libro</option><option value="fumetto">🦸 Fumetto/Manga</option></select></div>
         <div class="form-group" id="ow-plat-wrap"><label>Formato</label><select id="ow-platform" onchange="platOtherToggle('ow-platform','ow-console')"></select><input type="text" id="ow-console" placeholder="Quale dispositivo/app? es. Kobo" style="display:none;margin-top:6px"></div>
         <div class="form-group"><label>Copertina</label><select id="ow-format"><option value="">—</option><option value="Brossura">📕 Brossura</option><option value="Rigida">📘 Rigida</option><option value="Tascabile">📙 Tascabile</option></select></div>
         <div class="form-group"><label>Edizione</label><select id="ow-edition"><option value="">—</option><option>Standard</option><option>Prima edizione</option><option>Illustrata</option><option>Collector</option><option>Usato</option><option>Altro</option></select></div>
@@ -846,6 +854,7 @@
           <label>✍️ Autore</label>
           <input type="text" id="manage-author" placeholder="es. Isaac Asimov" onkeydown="if(event.key==='Enter')addManage()">
         </div>
+        <div class="form-group" style="min-width:185px;flex:0;"><label>Tipo</label><select id="manage-kind"><option value="libro">📚 Libro</option><option value="fumetto">🦸 Fumetto/Manga</option></select></div>
         <div class="form-group">
           <label>In che formato lo leggo</label>
           <select id="manage-platform" onchange="platOtherToggle('manage-platform','manage-plat-other');renderPicker()"></select>
@@ -1100,6 +1109,7 @@
     <div class="form-row">
       <div class="form-group" style="flex:2;min-width:180px"><label>Titolo</label><input type="text" id="ng-name"></div>
       <div class="form-group" style="min-width:150px"><label>✍️ Autore</label><input type="text" id="ng-author"></div>
+      <div class="form-group" style="min-width:150px"><label>Tipo</label><select id="ng-kind"><option value="libro">📚 Libro</option><option value="fumetto">🦸 Fumetto/Manga</option></select></div>
       <div class="form-group"><label>Formato</label><select id="ng-platform" onchange="platOtherToggle('ng-platform','ng-plat-other')"></select><input type="text" id="ng-plat-other" placeholder="Quale dispositivo/app?" style="display:none;margin-top:6px"></div>
     </div>
     <div class="form-row">
@@ -1176,6 +1186,29 @@ let statsYear = 'all';
 let ownedFilter = 'all', ownedQuery = '', ownedFmt = '';
 let ownedSort = localStorage.getItem('nikyBookOwnedSort') || 'date-desc';
 
+/* ---- Tipo: libro oppure fumetto/manga (filtro globale nella barra sotto il menu) ---- */
+let curKind = localStorage.getItem('nikyBookKind') || 'all';
+const COMIC_AUTHORS = /caparezza|zerocalcare/i;
+function kindOf(x) { return x && x.kind==='fumetto' ? 'fumetto' : 'libro'; }
+function kf(arr) { return curKind==='all' ? arr.slice() : arr.filter(x => kindOf(x)===curKind); }
+function defKind() { return curKind==='fumetto' ? 'fumetto' : 'libro'; }
+function kindTag(x) { return kindOf(x)==='fumetto' ? '<span class="chip">🦸 Fumetto/Manga</span>' : ''; }
+function kindSel(id, cur) { return '<select id="'+id+'"><option value="libro"'+(kindOf({kind:cur})==='libro'?' selected':'')+'>📚 Libro</option><option value="fumetto"'+(kindOf({kind:cur})==='fumetto'?' selected':'')+'>🦸 Fumetto/Manga</option></select>'; }
+function playInKind(p) {
+  if (curKind==='all') return true;
+  const n = p.game.toLowerCase();
+  const m = data.manage.find(g => g.name.toLowerCase()===n && (!p.platform || !g.platform || g.platform===p.platform)) || data.owned.find(o => o.name.toLowerCase()===n);
+  return kindOf(m)===curKind;
+}
+function setKind(k) { curKind = k; localStorage.setItem('nikyBookKind', k); renderAll(); }
+function updateKindUI() {
+  const c = { all:data.video.length+data.owned.length+data.manage.length };
+  ['libro','fumetto'].forEach(k => { c[k] = [].concat(data.video, data.owned, data.manage).filter(x => kindOf(x)===k).length; });
+  const lab = { all:'📚🦸 Tutto', libro:'📚 Libri', fumetto:'🦸 Fumetti & Manga' };
+  document.querySelectorAll('#kind-bar [data-kind]').forEach(b => { b.classList.toggle('active', b.dataset.kind===curKind); b.textContent = lab[b.dataset.kind]+' · '+c[b.dataset.kind]; });
+  ['video-kind','ow-kind','manage-kind'].forEach(id => { const e = document.getElementById(id); if (e && !e.dataset.touched) e.value = defKind(); });
+}
+
 function save() {
   localStorage.setItem('nikyBookTracker', JSON.stringify(data));
   localStorage.setItem('nikyBookDirty', '1');
@@ -1184,6 +1217,7 @@ function save() {
 
 function migrate() {
   KEYS.forEach(k => { if (!Array.isArray(data[k])) data[k] = []; });
+  [].concat(data.video, data.owned, data.manage).forEach(x => { if (x.kind!=='libro' && x.kind!=='fumetto') x.kind = COMIC_AUTHORS.test(x.author||'') ? 'fumetto' : 'libro'; });
   data.manage.forEach(g => {
     if (g.platform === undefined) g.platform = '';
     if (!STATUS[g.status]) g.status = g.playing ? 'playing' : 'standby';
@@ -1312,7 +1346,7 @@ function spinRoulette() {
   const res = document.getElementById('rl-result');
   const pool = document.getElementById('rl-pool').value.split('+');
   const plat = document.getElementById('rl-plat').value, who = document.getElementById('rl-who').value;
-  let items = data.manage.filter(g => pool.includes(g.status));
+  let items = kf(data.manage).filter(g => pool.includes(g.status));
   if (plat!=='all') items = items.filter(g => g.platform===plat);
   if (who==='solo') items = items.filter(g => !g.withOthers);
   if (who==='group') items = items.filter(g => g.withOthers);
@@ -1430,7 +1464,7 @@ function tpEnsureGame(g0, needManage, defStatus) {
     ngResolve = res;
     const plat = g0.platform || (own ? (PLAT_TO_MANAGE[own.platform]||'') : '');
     const [pSel, pTxt] = platSplit(plat), plats = PLATFORMS_MANAGE;
-    document.getElementById('ng-name').value = g0.name; document.getElementById('ng-author').value = (own && own.author) || '';
+    document.getElementById('ng-name').value = g0.name; document.getElementById('ng-author').value = (own && own.author) || ''; document.getElementById('ng-kind').value = own ? kindOf(own) : defKind();
     document.getElementById('ng-platform').innerHTML = plats.map(p=>'<option'+(p===pSel?' selected':'')+'>'+esc(p)+'</option>').join('');
     document.getElementById('ng-plat-other').value = pTxt; platOtherToggle('ng-platform','ng-plat-other');
     document.getElementById('ng-status').innerHTML = Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(k===defStatus?' selected':'')+'>'+STATUS_ICON[k]+' '+STATUS[k].label+'</option>').join('');
@@ -1449,12 +1483,12 @@ function ngSave() {
   const plat = platVal('ng-platform','ng-plat-other');
   const st = document.getElementById('ng-status').value;
   if (document.getElementById('ng-own-flag').value==='1') {
-    data.owned.push({ id:Date.now(), cat:'video', srcId:null, name, author:document.getElementById('ng-author').value.trim(), platform:OWN_FROM_MANAGE[plat]||(plat?'Altro':'Cartaceo'), console:(!OWN_FROM_MANAGE[plat]&&plat&&plat!=='Altro')?plat:'',
+    data.owned.push({ id:Date.now(), cat:'video', srcId:null, name, author:document.getElementById('ng-author').value.trim(), kind:document.getElementById('ng-kind').value, platform:OWN_FROM_MANAGE[plat]||(plat?'Altro':'Cartaceo'), console:(!OWN_FROM_MANAGE[plat]&&plat&&plat!=='Altro')?plat:'',
       price:parseFloat(document.getElementById('ng-price').value)||0, date:document.getElementById('ng-date').value||'',
       format:document.getElementById('ng-format').value, edition:document.getElementById('ng-edition').value,
       note:document.getElementById('ng-note').value.trim(), subcat:'' });
   }
-  const g = { id:Date.now()+1, name, author:document.getElementById('ng-author').value.trim(), platform:plat, status:'standby', playing:false, when:parseTags(document.getElementById('ng-when').value).join(', '), hours:0, rating:0, endDate:'', withOthers:false, partners:'', statusAt:todayISO(), onlyYear:'', hoursYear:{} };
+  const g = { id:Date.now()+1, name, author:document.getElementById('ng-author').value.trim(), kind:document.getElementById('ng-kind').value, platform:plat, status:'standby', playing:false, when:parseTags(document.getElementById('ng-when').value).join(', '), hours:0, rating:0, endDate:'', withOthers:false, partners:'', statusAt:todayISO(), onlyYear:'', hoursYear:{} };
   applyStatus(g, st);
   data.manage.push(g);
   const cb = ngResolve; ngResolve = null;
@@ -1620,7 +1654,7 @@ function renderTime() {
   document.querySelectorAll('[data-tpm]').forEach(b => b.classList.toggle('active', b.dataset.tpm===tpMode));
   document.getElementById('tp-label').textContent = R.label;
   document.querySelectorAll('.tp-nav').forEach(b => b.style.visibility = tpMode==='all' ? 'hidden' : 'visible');
-  const plays = data.plays.filter(p => p.date>=R.from && p.date<=R.to);
+  const plays = data.plays.filter(p => p.date>=R.from && p.date<=R.to && playInKind(p));
   const total = plays.reduce((s,p)=>s+p.min,0);
   const out = document.getElementById('tp-stats');
   const kpi = (n,l,c) => '<div class="sum-card'+(c||'')+'"><div class="num" style="font-size:'+(String(n).length>12?'1.05em':'')+'">'+n+'</div><div class="lbl">'+l+'</div></div>';
@@ -1956,7 +1990,7 @@ function renderStatsExtra() {
   const el = document.getElementById('stats-extra'); if (!el) return;
   const bar = (name, pct, val, title) => '<div class="hbar"><span class="nm" title="'+esc(title||name)+'">'+esc(name)+'</span><span class="track"><i style="width:'+pct+'%"></i></span><span class="val">'+val+'</span></div>';
   // costo per ora
-  const rows = data.manage.map(g => { const o = ownedFor(g), h = gameHours(g); return o && o.price>0 && h>0 ? { g, o, h, eh:o.price/h } : null; }).filter(Boolean).sort((a,b)=>a.eh-b.eh);
+  const rows = kf(data.manage).map(g => { const o = ownedFor(g), h = gameHours(g); return o && o.price>0 && h>0 ? { g, o, h, eh:o.price/h } : null; }).filter(Boolean).sort((a,b)=>a.eh-b.eh);
   const sp = rows.reduce((s,r)=>s+r.o.price,0), hh = rows.reduce((s,r)=>s+r.h,0);
   const maxEh = rows.length ? Math.max(...rows.map(r=>r.eh)) : 1;
   const costHtml = rows.length
@@ -1965,7 +1999,7 @@ function renderStatsExtra() {
       + (rows.length>6 ? '<div class="empty-mini" style="margin:8px 0 4px">I più "cari" per ora di lettura</div>'+rows.slice(-3).reverse().map(r=>bar(r.g.name, r.eh/maxEh*100, fmtEur(r.eh)+'/h')).join('') : '')
     : '<div class="empty-mini">Servono il prezzo (in I miei libri) e le ore di lettura di un libro.</div>';
   // spesa
-  const vids = data.owned.filter(o=>o.cat==='video');
+  const vids = kf(data.owned).filter(o=>o.cat==='video');
   const byY = {}, byP = {};
   vids.forEach(o => { if (!o.price) return; const y = o.date ? o.date.slice(0,4) : 'Senza data'; byY[y] = (byY[y]||0)+o.price; const p = o.platform||'Non indicata'; byP[p] = (byP[p]||0)+o.price; });
   const yE = Object.entries(byY).sort((a,b)=>a[0].localeCompare(b[0])), pE = Object.entries(byP).sort((a,b)=>b[1]-a[1]);
@@ -2124,14 +2158,14 @@ function renderCalendar() {
   let html = ['L','M','M','G','V','S','D'].map(d=>'<div class="cal-h">'+d+'</div>').join('');
   for (let i=0;i<pad;i++) html += '<div class="cal-c out"></div>';
   for (let d=1; d<=dim; d++) {
-    const k = iso(d), items = data.video.filter(g=>g.date===k);
+    const k = iso(d), items = kf(data.video).filter(g=>g.date===k);
     html += '<div class="cal-c'+(k===today?' today':'')+(items.length?' has':'')+'"><span class="cal-d">'+d+'</span>'
       + items.slice(0,3).map(g=>'<span class="cal-ev st-'+g.status+'" title="'+esc(g.name)+'" onclick="gotoTab(\'video\');focusByName(\'video\',decodeURIComponent(\''+encodeURIComponent(g.name)+'\'))">'+esc(g.name)+'</span>').join('')
       + (items.length>3?'<span class="cal-more">+'+(items.length-3)+'</span>':'') + '</div>';
   }
   grid.innerHTML = html;
-  const up = data.video.filter(g=>g.date && g.date>=today && g.status!=='owned').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
-  const gen = data.video.filter(g=>!g.date && g.datetext && g.status==='announced');
+  const up = kf(data.video).filter(g=>g.date && g.date>=today && g.status!=='owned').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
+  const gen = kf(data.video).filter(g=>!g.date && g.datetext && g.status==='announced');
   document.getElementById('cal-upcoming').innerHTML =
       '<div class="stat-panel"><h3>⏳ PROSSIME USCITE</h3>'+(up.length ? up.map(g=>'<div class="hbar"><span class="nm" title="'+esc(g.name)+'">'+esc(g.name)+'</span><span class="val" style="min-width:150px;text-align:right">'+formatDate(g.date)+' '+getCountdown(g.date)+'</span></div>').join('') : '<div class="empty-mini">Nessuna uscita con data nella wishlist.</div>')+'</div>'
     + '<div class="stat-panel"><h3>📝 SENZA DATA PRECISA</h3>'+(gen.length ? gen.map(g=>'<div class="hbar"><span class="nm" title="'+esc(g.name)+'">'+esc(g.name)+'</span><span class="val" style="min-width:120px;text-align:right">'+esc(g.datetext)+'</span></div>').join('') : '<div class="empty-mini">Niente da segnalare.</div>')+'</div>';
@@ -2190,7 +2224,7 @@ renderAll();
 
 function renderAll() {
   renderGames('video');
-  renderManage(); renderReport(); renderBinge(); renderStats(); renderOwned(); renderNotes(); updateStats(); updateDatalist(); renderTagSuggest(); renderExtras(); renderTime(); renderGoty();
+  renderManage(); renderReport(); renderBinge(); renderStats(); renderOwned(); renderNotes(); updateStats(); updateDatalist(); renderTagSuggest(); renderExtras(); renderTime(); renderGoty(); updateKindUI();
 }
 
 function switchTab(tab, btn) {
@@ -2219,6 +2253,7 @@ function addGame(cat) {
   data[cat].push({
     id: Date.now(), name,
     author:   (document.getElementById(cat+'-author')?.value || '').trim(),
+    kind:     document.getElementById(cat+'-kind')?.value || 'libro',
     status:   document.getElementById(cat+'-status').value,
     out:      document.getElementById(cat+'-status').value !== 'announced',
     wish:     getBtnVal(cat+'-wish'),
@@ -2265,19 +2300,19 @@ function setGameStatus(cat, id, status) {
 /* ---- I miei libri ---- */
 function ensureOwned(cat, g, date) {
   if (data.owned.some(o => o.srcId===g.id && o.cat===cat)) return;
-  data.owned.push({ id: Date.now()+Math.floor(Math.random()*1000), cat, srcId:g.id, name:g.name, author:g.author||'',
+  data.owned.push({ id: Date.now()+Math.floor(Math.random()*1000), cat, srcId:g.id, name:g.name, author:g.author||'', kind:g.kind||'libro',
     platform:g.platform||'', subcat:g.subcat||'', price:g.price||0, date:(date===undefined ? todayISO() : date), note:'' });
 }
 
 function syncOwned(cat, g) {
-  data.owned.filter(o => o.srcId===g.id && o.cat===cat).forEach(o => { o.name=g.name; o.author=g.author||''; o.platform=g.platform||''; o.subcat=g.subcat||''; });
+  data.owned.filter(o => o.srcId===g.id && o.cat===cat).forEach(o => { o.name=g.name; o.author=g.author||''; o.kind=g.kind||'libro'; o.platform=g.platform||''; o.subcat=g.subcat||''; });
 }
 
 function addOwned() {
   const name = document.getElementById('ow-name').value.trim();
   if (!name) { showToast('⚠ Inserisci il nome!', true); return; }
   const cat = 'video';
-  data.owned.push({ id: Date.now(), cat, srcId:null, name, author: document.getElementById('ow-author').value.trim(),
+  data.owned.push({ id: Date.now(), cat, srcId:null, name, author: document.getElementById('ow-author').value.trim(), kind: document.getElementById('ow-kind').value,
     platform: cat==='video' ? document.getElementById('ow-platform').value : '',
     console: (cat==='video' && document.getElementById('ow-platform').value==='Altro') ? document.getElementById('ow-console').value.trim() : '',
     price: parseFloat(document.getElementById('ow-price').value) || 0,
@@ -2344,6 +2379,7 @@ function saveOwnedEdit(id) {
   const mgBefore = o.cat==='video' ? manageOfOwned(o) : null;
   o.name = name;
   o.author = (document.getElementById('eo-author-'+id)?.value || '').trim();
+  o.kind = document.getElementById('eo-kind-'+id)?.value || o.kind || 'libro';
   o.platform = o.cat==='video' ? document.getElementById('eo-plat-'+id).value : '';
   o.console = (o.cat==='video' && o.platform==='Altro') ? (document.getElementById('eo-console-'+id)?.value||'').trim() : '';
   o.price = parseFloat(document.getElementById('eo-price-'+id).value) || 0;
@@ -2357,10 +2393,10 @@ function saveOwnedEdit(id) {
     let mg = mgBefore;
     if (val > r2(mg ? hrs(mg) : 0)) hMsg = ' · ore aggiornate: '+fmtH(val);
     if (!mg && val>0) {
-      mg = { id:Date.now()+1, name:o.name, author:o.author||'', platform:ownPlatM(o), status:'standby', playing:false, when:'', hours:0, rating:0, endDate:'', withOthers:false, partners:'', statusAt:todayISO(), onlyYear:'', hoursYear:{} };
+      mg = { id:Date.now()+1, name:o.name, author:o.author||'', kind:o.kind||'libro', platform:ownPlatM(o), status:'standby', playing:false, when:'', hours:0, rating:0, endDate:'', withOthers:false, partners:'', statusAt:todayISO(), onlyYear:'', hoursYear:{} };
       applyStatus(mg, 'standby'); data.manage.push(mg); hMsg = ' · aggiunto anche a Gestione Letture (in pausa) con '+fmtH(val);
     }
-    if (mg) { mg.hours = Math.max(0, r2(val - playH(mg))); mg.name = o.name; if (o.author) mg.author = o.author; }
+    if (mg) { mg.hours = Math.max(0, r2(val - playH(mg))); mg.name = o.name; if (o.author) mg.author = o.author; mg.kind = o.kind||'libro'; }
     refreshManage();
   }
   save(); renderOwned(); updateDatalist(); showToast('✔ Modifiche salvate!'+hMsg);
@@ -2375,7 +2411,7 @@ function playOwned(id) {
   const o = data.owned.find(o=>o.id===id);
   if (!o) return;
   if (inManage(o)) { showToast('ℹ️ '+o.name+' è già in Gestione Letture'); return; }
-  data.manage.push({ id:Date.now(), name:o.name, author:o.author||'', platform:ownPlatM(o)||'', status:'todo', playing:false, when:'', hours:0, rating:0, endDate:'', withOthers:false, partners:'', statusAt:todayISO() });
+  data.manage.push({ id:Date.now(), name:o.name, author:o.author||'', kind:o.kind||'libro', platform:ownPlatM(o)||'', status:'todo', playing:false, when:'', hours:0, rating:0, endDate:'', withOthers:false, partners:'', statusAt:todayISO() });
   refreshManage();
   showToast('📖 '+o.name+' aggiunto a Gestione Letture (da iniziare)');
 }
@@ -2384,20 +2420,21 @@ function renderOwned() {
   const list = document.getElementById('list-owned');
   if (!list) return;
   renderPicker();
-  document.getElementById('count-owned').textContent = data.owned.length;
-  const sum = c => data.owned.filter(o=>o.cat===c).length;
-  const spent = data.owned.reduce((t,o)=>t+o.price,0);
+  const OWN = kf(data.owned);
+  document.getElementById('count-owned').textContent = OWN.length;
+  const sum = c => OWN.filter(o=>o.cat===c).length;
+  const spent = OWN.reduce((t,o)=>t+o.price,0);
   document.getElementById('owned-summary').innerHTML =
-      '<div class="sum-card"><div class="num">'+data.owned.length+'</div><div class="lbl">Libri che ho</div></div>'
+      '<div class="sum-card"><div class="num">'+OWN.length+'</div><div class="lbl">'+(curKind==='fumetto'?'Fumetti che ho':'Libri che ho')+'</div></div>'
     + '<div class="sum-card"><div class="num">'+sum('video')+'</div><div class="lbl">📖 Libri</div></div>'
     + '<div class="sum-card y"><div class="num">'+(spent?spent.toFixed(2).replace('.',',')+' €':'—')+'</div><div class="lbl">Spesa totale (dove indicata)</div></div>';
 
   const q = ownedQuery.trim().toLowerCase();
-  let items = data.owned.filter(o => (ownedFilter==='all'||o.cat===ownedFilter) && (!ownedFmt || o.format===ownedFmt || o.edition===ownedFmt) && (!q || (o.name+' '+(o.author||'')+' '+o.platform+' '+o.subcat+' '+o.note).toLowerCase().includes(q)));
+  let items = OWN.filter(o => (ownedFilter==='all'||o.cat===ownedFilter) && (!ownedFmt || o.format===ownedFmt || o.edition===ownedFmt) && (!q || (o.name+' '+(o.author||'')+' '+o.platform+' '+o.subcat+' '+o.note).toLowerCase().includes(q)));
   sortOwned(items);
   document.getElementById('owned-sort').value = ownedSort;
   if (!items.length) {
-    list.innerHTML = '<div class="empty-state"><span class="pix">📚</span><p>'+(data.owned.length?'Nessun libro con questi filtri.':'Ancora vuoto. Segna "Ottenuto" un libro della wishlist o aggiungine uno a mano!')+'</p></div>';
+    list.innerHTML = '<div class="empty-state"><span class="pix">📚</span><p>'+(OWN.length?'Nessun libro con questi filtri.':'Ancora vuoto. Segna "Ottenuto" un libro della wishlist o aggiungine uno a mano!')+'</p></div>';
     return;
   }
   list.innerHTML = items.map(o => {
@@ -2415,7 +2452,7 @@ function renderOwned() {
     return '<div class="game-card cat-'+o.cat+'">'
       + '<span class="own-cat">'+OWN_CAT[o.cat]+'</span>'
       + '<div class="game-name">'+esc(o.name)+'</div>'
-      + '<div class="game-meta">'+auth+plat+sub+date+price+fmtTag+timeTag+fromWish+'</div>'
+      + '<div class="game-meta">'+auth+kindTag(o)+plat+sub+date+price+fmtTag+timeTag+fromWish+'</div>'
       + play
       + '<button type="button" class="pixel-btn btn-edit" onclick="toggleOwnedEdit('+o.id+')">✏️ Edit</button>'
       + '<button type="button" class="pixel-btn btn-delete" onclick="deleteOwned('+o.id+')">✕</button>'
@@ -2423,6 +2460,7 @@ function renderOwned() {
       + '<div class="edit-form" id="edit-owned-'+o.id+'">'
       + '<div class="form-group" style="min-width:160px;flex:2;"><label>Titolo</label><input type="text" id="eo-name-'+o.id+'" value="'+esc(o.name)+'"></div>'
       + '<div class="form-group" style="min-width:140px;flex:1;"><label>✍️ Autore</label><input type="text" id="eo-author-'+o.id+'" value="'+esc(o.author||'')+'"></div>'
+      + '<div class="form-group" style="min-width:185px;flex:0;"><label>Tipo</label>'+kindSel('eo-kind-'+o.id, o.kind)+'</div>'
       + (o.cat==='video' ? '<div class="form-group" style="min-width:120px;flex:0;"><label>Formato</label><select id="eo-plat-'+o.id+'" onchange="platOtherToggle(\'eo-plat-'+o.id+'\',\'eo-console-'+o.id+'\')">'+platOpts+'</select><input type="text" id="eo-console-'+o.id+'" placeholder="Quale dispositivo/app?" value="'+esc(o.console||'')+'" style="margin-top:6px;'+(o.platform==='Altro'?'':'display:none')+'"></div>' : '')
       + '<div class="form-group" style="min-width:110px;flex:0;"><label>Copertina</label><select id="eo-format-'+o.id+'"><option value="">—</option>'+['Brossura','Rigida','Tascabile'].map(c=>'<option value="'+c+'"'+(o.format===c?' selected':'')+'>'+COVER_ICON[c]+' '+c+'</option>').join('')+'</select></div>'
       + '<div class="form-group" style="min-width:110px;flex:0;"><label>Edizione</label><select id="eo-edition-'+o.id+'">'+['','Standard','Prima edizione','Illustrata','Collector','Usato','Altro'].map(e=>'<option value="'+e+'"'+(o.edition===e?' selected':'')+'>'+(e||'—')+'</option>').join('')+'</select></div>'
@@ -2451,6 +2489,7 @@ function buildEditForm(cat, g) {
   return '<div class="edit-form" id="edit-'+cat+'-'+id+'">'
     + '<div class="form-group" style="min-width:160px;flex:2;"><label>Titolo</label><input type="text" id="ef-name-'+id+'" value="'+esc(g.name)+'"></div>'
     + '<div class="form-group" style="min-width:140px;flex:1;"><label>✍️ Autore</label><input type="text" id="ef-author-'+id+'" value="'+esc(g.author||'')+'"></div>'
+    + '<div class="form-group" style="min-width:185px;flex:0;"><label>Tipo</label>'+kindSel('ef-kind-'+id, g.kind)+'</div>'
     + platField
     + '<div class="form-group" style="min-width:140px;flex:1;"><label>📅 Data esatta</label><input type="date" id="ef-date-'+id+'" value="'+esc(g.date||'')+'"></div>'
     + '<div class="form-group" style="min-width:130px;flex:1;"><label>📝 Uscita generica</label><input type="text" id="ef-datetext-'+id+'" value="'+esc(g.datetext||'')+'" placeholder="es. 2026, TBA..."></div>'
@@ -2468,12 +2507,12 @@ function buildEditForm(cat, g) {
 function renderGames(cat) {
   const list = document.getElementById('list-'+cat);
   const f = filters[cat]||'all';
-  let items = data[cat].slice();
+  let items = kf(data[cat]);
   if (GSTATUS[f])     items = items.filter(g=>g.status===f);
   if (f==='wish')     items = items.filter(g=>g.wish);
   const po = {alta:0,media:1,bassa:2};
   items.sort((a,b)=>((a.status==='owned'?1:0)-(b.status==='owned'?1:0))||((po[a.priority]??1)-(po[b.priority]??1))||a.name.localeCompare(b.name));
-  document.getElementById('count-'+cat).textContent = data[cat].length;
+  document.getElementById('count-'+cat).textContent = kf(data[cat]).length;
   if (!items.length) {
     const ico = '📖';
     list.innerHTML = '<div class="empty-state"><span class="pix">'+ico+'</span><p>Nessun libro qui... per ora!</p></div>';
@@ -2494,7 +2533,7 @@ function renderGames(cat) {
     return '<div class="game-card cat-'+cat+(g.status==='owned'?' is-owned':'')+'">'
       + '<span style="font-size:18px;">'+(pri[g.priority]||'')+'</span>'
       + '<div class="game-name">'+esc(g.name)+'</div>'
-      + '<div class="game-meta">'+authStr+platStr+subcatStr+dateStr+priceStr+'</div>'
+      + '<div class="game-meta">'+authStr+kindTag(g)+platStr+subcatStr+dateStr+priceStr+'</div>'
       + outBadge + star
       + '<button type="button" class="pixel-btn btn-edit" onclick="toggleEditForm(\''+cat+'\','+g.id+')">✏️ Edit</button>'
       + '<button type="button" class="pixel-btn btn-delete" onclick="deleteGame(\''+cat+'\','+g.id+')">✕</button>'
@@ -2513,6 +2552,7 @@ function saveEdit(cat, id) {
   if (!name) { showToast('⚠ Il nome non può essere vuoto!', true); return; }
   g.name     = name;
   g.author   = (document.getElementById('ef-author-'+id)?.value || '').trim();
+  g.kind     = document.getElementById('ef-kind-'+id)?.value || g.kind || 'libro';
   g.date     = document.getElementById('ef-date-'+id)?.value.trim() || '';
   g.datetext = document.getElementById('ef-datetext-'+id)?.value.trim() || '';
   g.price    = parseFloat(document.getElementById('ef-price-'+id)?.value) || 0;
@@ -2597,6 +2637,7 @@ function addManage() {
   const ng = {
     id: Date.now(), name, statusAt: todayISO(),
     author: document.getElementById('manage-author').value.trim(),
+    kind: document.getElementById('manage-kind').value,
     platform: platVal('manage-platform','manage-plat-other'),
     status: 'todo', playing: false,
     when: parseTags(document.getElementById('manage-when').value).join(', '),
@@ -2659,7 +2700,7 @@ function renderPicker() {
   if (!el) return;
   const q = document.getElementById('manage-name').value.trim().toLowerCase();
   const curPlat = platVal('manage-platform','manage-plat-other');
-  const games = data.owned.filter(o => o.cat==='video').sort((a,b) => a.name.localeCompare(b.name, 'it', { sensitivity:'base' }));
+  const games = kf(data.owned).filter(o => o.cat==='video').sort((a,b) => a.name.localeCompare(b.name, 'it', { sensitivity:'base' }));
   document.getElementById('pick-count').textContent = games.length ? '('+games.length+')' : '';
   if (!games.length) {
     el.innerHTML = '<div class="empty-mini" style="color:var(--dim);font-size:.9em;">Qui compariranno i libri che hai: aggiungili in <b>I miei libri</b> oppure segna "Ottenuto" un libro della wishlist. Intanto puoi scrivere il nome a mano.</div>';
@@ -2679,6 +2720,7 @@ function pickGame(id) {
   if (!o) return;
   document.getElementById('manage-name').value = o.name;
   if (o.author) document.getElementById('manage-author').value = o.author;
+  document.getElementById('manage-kind').value = kindOf(o); document.getElementById('manage-kind').dataset.touched = '';
   const plat = ownPlatM(o);
   if (plat) { const [a,b2] = platSplit(plat); document.getElementById('manage-platform').value = a; document.getElementById('manage-plat-other').value = b2; platOtherToggle('manage-platform','manage-plat-other'); }
   renderPicker();
@@ -2687,12 +2729,12 @@ function pickGame(id) {
 function renderManage() {
   renderPicker(); renderStandbyAlert();
   const list = document.getElementById('list-manage');
-  document.getElementById('count-manage').textContent = data.manage.length;
-  if (!data.manage.length) {
+  document.getElementById('count-manage').textContent = kf(data.manage).length;
+  if (!kf(data.manage).length) {
     list.innerHTML = '<div class="empty-state"><span class="pix">⚙️</span><p>Nessun libro in gestione!</p></div>';
     return;
   }
-  const items = [...data.manage].sort(byStatus);
+  const items = kf(data.manage).sort(byStatus);
   list.innerHTML = items.map(function(g) {
     const S = STATUS[g.status];
     const hint = g.status==='playing' ? 'Clicca per mettere in in pausa' : g.status==='standby' || g.status==='todo' || g.status==='run2wait' ? 'Clicca: lo sto leggendo' : 'Clicca per riprenderlo';
@@ -2711,6 +2753,7 @@ function renderManage() {
     const editForm = '<div class="edit-form" id="edit-manage-'+g.id+'">'
       + '<div class="form-group" style="min-width:160px;flex:2;"><label>Titolo</label><input type="text" id="em-name-'+g.id+'" value="'+esc(g.name)+'" list="manage-datalist"></div>'
       + '<div class="form-group" style="min-width:140px;flex:1;"><label>✍️ Autore</label><input type="text" id="em-author-'+g.id+'" value="'+esc(g.author||'')+'"></div>'
+      + '<div class="form-group" style="min-width:185px;flex:0;"><label>Tipo</label>'+kindSel('em-kind-'+g.id, g.kind)+'</div>'
       + '<div class="form-group" style="min-width:150px;flex:1;"><label>Formato</label><select id="em-platform-'+g.id+'" onchange="platOtherToggle(\'em-platform-'+g.id+'\',\'em-pother-'+g.id+'\')">'+platOptions(g.platform)+'</select><input type="text" id="em-pother-'+g.id+'" placeholder="Quale dispositivo/app?" value="'+esc(platSplit(g.platform)[1])+'" style="margin-top:6px;'+(platSplit(g.platform)[0]==='Altro'?'':'display:none')+'"></div>'
       + '<div class="form-group" style="min-width:160px;flex:2;"><label>Quando leggerlo</label><input type="text" id="em-when-'+g.id+'" value="'+esc(g.when||'')+'" placeholder="es. weekend, sera"></div>'
       + '<div class="form-group" style="min-width:150px;flex:0;"><label>Come lo leggo</label><select id="em-mode-'+g.id+'" onchange="document.getElementById(\'em-whowrap-'+g.id+'\').style.display=this.value===\'group\'?\'\':\'none\'"><option value="solo"'+(g.withOthers?'':' selected')+'>🧍 Da solo</option><option value="group"'+(g.withOthers?' selected':'')+'>👥 Con qualcuno</option></select></div>'
@@ -2725,7 +2768,7 @@ function renderManage() {
       + '</div></div>';
     return '<div class="manage-card is-'+g.status+'">'
       + '<div class="manage-name">'+esc(g.name)+'</div>'
-      + '<div class="tags-row">'+auth+plat+who+hrsTag+tags+'</div>'
+      + '<div class="tags-row">'+auth+kindTag(g)+plat+who+hrsTag+tags+'</div>'
       + badge + quick
       + '<button type="button" class="pixel-btn btn-edit" onclick="toggleManageEditForm('+g.id+')">✏️ Edit</button>'
       + '<button type="button" class="pixel-btn btn-delete" onclick="deleteManage('+g.id+')">✕</button>'
@@ -2743,6 +2786,7 @@ function saveManageEdit(id) {
   if (!name) { showToast('⚠ Il nome non può essere vuoto!', true); return; }
   g.name     = name;
   g.author   = (document.getElementById('em-author-'+id)?.value || '').trim();
+  g.kind     = document.getElementById('em-kind-'+id)?.value || g.kind || 'libro';
   g.platform = document.getElementById('em-platform-'+id) ? platVal('em-platform-'+id, 'em-pother-'+id) : '';
   g.when     = parseTags(document.getElementById('em-when-'+id)?.value).join(', ');
   g.hours    = Math.max(0, r2((parseFloat(document.getElementById('em-hours-'+id)?.value) || 0) - playH(g)));
@@ -2768,7 +2812,7 @@ function setReportFilter(kind, val) {
 }
 
 function renderReport() {
-  const all = data.manage;
+  const all = kf(data.manage);
   const cnt = k => all.filter(g=>g.status===k).length;
   // piattaforme presenti
   const platCount = {};
@@ -2820,7 +2864,7 @@ function renderReport() {
   document.getElementById('count-report').textContent = items.length;
   document.getElementById('report-body').innerHTML = items.length
     ? items.map(g =>
-        '<tr><td><b>'+esc(g.name)+'</b>'+(g.author?'<br><small style="color:var(--dim)">✍️ '+esc(g.author)+'</small>':'')+'</td>'
+        '<tr><td><b>'+esc(g.name)+'</b>'+(g.author?'<br><small style="color:var(--dim)">✍️ '+esc(g.author)+'</small>':'')+(kindOf(g)==='fumetto'?'<br><small style="color:var(--dim)">🦸 Fumetto/Manga</small>':'')+'</td>'
         + '<td>'+(g.platform?'<span class="chip plat">'+esc(g.platform)+'</span>':'<span style="color:var(--dim)">—</span>')+'</td>'
         + '<td>'+'<span class="badge '+STATUS[g.status].badge+'">'+STATUS_ICON[g.status]+' '+STATUS[g.status].label+'</span>'+'</td>'
         + '<td>'+(g.withOthers?(whoList(g).map(n=>'<span class="chip plat clickable" onclick="setReportFilter(\'who\',\'p:'+encodeURIComponent(n.toLowerCase()).replace(/'/g,'%27')+'\')">'+esc(n)+'</span>').join(' ')||'<span class="chip plat">👥</span>'):'<span style="color:var(--dim)">🧍 solo</span>')+'</td>'
@@ -2865,7 +2909,7 @@ function renderStats() {
   renderStatsExtra();
   const kpiEl = document.getElementById('stats-kpi');
   if (!kpiEl) return;
-  const all = data.manage;
+  const all = kf(data.manage);
   const years = [...new Set(all.filter(g=>/^\d{4}/.test(g.endDate||'')).map(g=>g.endDate.slice(0,4)))].sort().reverse();
   if (statsYear!=='all' && !years.includes(statsYear)) statsYear = 'all';
   const ysel = document.getElementById('stats-year');
