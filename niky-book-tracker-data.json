@@ -14,7 +14,9 @@
       "endDate": "",
       "withOthers": false,
       "partners": "",
-      "statusAt": "2026-12-28"
+      "statusAt": "2026-12-28",
+      "onlyYear": "",
+      "hoursYear": {}
     }
   ],
   "binge": [],
@@ -32,7 +34,8 @@
       "date": "2026-12-23",
       "format": "Rigida",
       "edition": "",
-      "note": ""
+      "note": "",
+      "subcat": ""
     }
   ],
   "views": [],
@@ -43,6 +46,6 @@
   "_meta": {
     "app": "niky-book-tracker",
     "build": 1,
-    "savedAt": "2026-12-28T15:38:25.946Z"
+    "savedAt": "2026-12-28T15:42:36.676Z"
   }
 }
