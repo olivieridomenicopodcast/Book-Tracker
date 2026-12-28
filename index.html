@@ -1051,8 +1051,9 @@
   <!-- BOTY -->
   <section class="section" id="sec-goty">
     <div class="section-header">
-      <span class="section-title">🏆 BOTY · Book of the Year</span>
-      <select id="goty-year" class="filter-select" style="margin-left:auto" onchange="gotySetYear(this.value)"></select>
+      <span class="section-title">🏆 BOTY · Book &amp; Comic of the Year</span>
+      <select id="goty-kind" class="filter-select" style="margin-left:auto" onchange="gotySetKind(this.value)"><option value="libro">📚 Libri</option><option value="fumetto">🦸 Fumetti &amp; Manga</option></select>
+      <select id="goty-year" class="filter-select" onchange="gotySetYear(this.value)"></select>
     </div>
     <div id="goty-body"></div>
     <div id="goty-podium"></div>
@@ -1194,14 +1195,15 @@ function kf(arr) { return curKind==='all' ? arr.slice() : arr.filter(x => kindOf
 function defKind() { return curKind==='fumetto' ? 'fumetto' : 'libro'; }
 function kindTag(x) { return kindOf(x)==='fumetto' ? '<span class="chip">🦸 Fumetto/Manga</span>' : ''; }
 function kindSel(id, cur) { return '<select id="'+id+'"><option value="libro"'+(kindOf({kind:cur})==='libro'?' selected':'')+'>📚 Libro</option><option value="fumetto"'+(kindOf({kind:cur})==='fumetto'?' selected':'')+'>🦸 Fumetto/Manga</option></select>'; }
-function playInKind(p) {
-  if (curKind==='all') return true;
+function playKind(p) {
   const n = p.game.toLowerCase();
   const m = data.manage.find(g => g.name.toLowerCase()===n && (!p.platform || !g.platform || g.platform===p.platform)) || data.owned.find(o => o.name.toLowerCase()===n);
-  return kindOf(m)===curKind;
+  return kindOf(m);
 }
+function playInKind(p) { return curKind==='all' || playKind(p)===curKind; }
 function setKind(k) { curKind = k; localStorage.setItem('nikyBookKind', k); renderAll(); }
 function updateKindUI() {
+  if (curKind!=='all') gotyKind = curKind;
   const c = { all:data.video.length+data.owned.length+data.manage.length };
   ['libro','fumetto'].forEach(k => { c[k] = [].concat(data.video, data.owned, data.manage).filter(x => kindOf(x)===k).length; });
   const lab = { all:'📚🦸 Tutto', libro:'📚 Libri', fumetto:'🦸 Fumetti & Manga' };
@@ -1773,6 +1775,11 @@ const FIN_Q = [
 ];
 const FIN_LABELS = ['Per niente','Poco','Così così','Molto','Moltissimo'];
 let gotyYear = String(new Date().getFullYear());
+let gotyKind = 'libro';
+function gk(y) { return gotyKind==='fumetto' ? y+'-fumetto' : y; }   // i BOTY dei libri restano sotto "2026", quelli dei fumetti sotto "2026-fumetto"
+function botyName() { return gotyKind==='fumetto' ? 'Comic of the Year' : 'Book of the Year'; }
+function kn() { return gotyKind==='fumetto' ? 'fumetti' : 'libri'; }
+function gotySetKind(k) { gotyKind = k; renderGoty(); }
 
 /* 1) i candidati: i 10 libri a cui hai dedicato più tempo nell'anno */
 function gotyCands(year) {
@@ -1780,12 +1787,13 @@ function gotyCands(year) {
   const same = (p, g) => p.game.toLowerCase()===g.name.toLowerCase() && (!p.platform || !g.platform || p.platform===g.platform);
   const m = new Map();
   const get = (name, platform) => { const k = (name+'|'+(platform||'')).toLowerCase(); if (!m.has(k)) m.set(k, { name, platform:platform||'', yMin:0, days:new Set(), sessions:0, fin:false, social:false, rating:0, h:0 }); return m.get(k); };
-  data.plays.filter(p => inY(p.date)).forEach(p => {
+  data.plays.filter(p => inY(p.date) && playKind(p)===gotyKind).forEach(p => {
     const g = data.manage.find(g => same(p, g));
     const c = get(g ? g.name : p.game, g ? g.platform : p.platform);
     c.yMin += p.min; c.days.add(p.date); c.sessions++;
   });
   data.manage.forEach(g => {
+    if (kindOf(g)!==gotyKind) return;
     const ym = yearManual(g, year)*60;     // ore inserite a mano attribuite a quest'anno
     if (ym>0) get(g.name, g.platform).yMin += ym;
     const c = m.get((g.name+'|'+(g.platform||'')).toLowerCase());
@@ -1799,15 +1807,15 @@ function gotyCands(year) {
   top.forEach(c => { c.obj = 0.40*(c.weight/mxW) + 0.25*(c.days/mxD) + 0.15*(c.fin?1:0) + 0.05*(c.social?1:0) + 0.15*(c.rating/5); });
   return top;
 }
-function gotyState(year) { return data.goty[year] || null; }
+function gotyState(year) { return data.goty[gk(year)] || null; }
 function gotyStart() {
   const cands = gotyCands(gotyYear);
-  if (cands.length < 2) { showToast('⚠ Servono almeno 2 libri letti nell\'anno', true); return; }
+  if (cands.length < 2) { showToast('⚠ Servono almeno 2 '+kn()+' letti nell\'anno', true); return; }
   const direct = cands.length <= BOTY_NOM;
-  data.goty[gotyYear] = { stage: direct ? 'final' : 'nom', step:0, cands, picks:{}, nominees: direct ? cands.map((_,i)=>i) : [], fin:{}, winner:null, ranking:[], startedAt:Date.now() };
+  data.goty[gk(gotyYear)] = { stage: direct ? 'final' : 'nom', step:0, cands, picks:{}, nominees: direct ? cands.map((_,i)=>i) : [], fin:{}, winner:null, ranking:[], startedAt:Date.now() };
   save(); renderGoty();
 }
-function gotyReset() { if (!confirm('Rifai la cerimonia da capo? Le risposte e il vincitore attuali vengono cancellati.')) return; delete data.goty[gotyYear]; save(); renderGoty(); }
+function gotyReset() { if (!confirm('Rifai la cerimonia da capo? Le risposte e il vincitore attuali vengono cancellati.')) return; delete data.goty[gk(gotyYear)]; save(); renderGoty(); }
 function gotySetYear(y) { gotyYear = y; renderGoty(); }
 function gotyMaxPicks(st) { return Math.max(1, Math.min(BOTY_PICKS, st.cands.length-1)); }
 function gotyToggle(i) {
@@ -1866,7 +1874,8 @@ function renderGoty() { renderGotyCore(); renderPodium(); }
 function renderGotyCore() {
   const box = document.getElementById('goty-body'); if (!box) return;
   const ys = new Set([String(new Date().getFullYear())]);
-  data.plays.forEach(p => ys.add(p.date.slice(0,4))); Object.keys(data.goty).forEach(y => ys.add(y));
+  data.plays.forEach(p => ys.add(p.date.slice(0,4))); Object.keys(data.goty).forEach(y => ys.add(y.slice(0,4)));
+  document.getElementById('goty-kind').value = gotyKind;
   const ysel = document.getElementById('goty-year');
   ysel.innerHTML = [...ys].sort().reverse().map(y=>'<option'+(y===gotyYear?' selected':'')+'>'+y+'</option>').join(''); ysel.value = gotyYear;
   const st = gotyState(gotyYear);
@@ -1875,21 +1884,21 @@ function renderGotyCore() {
   const bar = (n, tot, label) => '<div class="goty-prog"><span>'+label+' '+(n+1)+' / '+tot+'</span><i><b style="width:'+((n+1)/tot*100)+'%"></b></i></div>';
   if (!st) {
     const c = gotyCands(gotyYear);
-    box.innerHTML = '<div class="extra-box"><div class="add-form-title">🏆 Book of the Year '+gotyYear+'</div>'
+    box.innerHTML = '<div class="extra-box"><div class="add-form-title">🏆 '+botyName()+' '+gotyYear+'</div>'
       + '<p style="margin-bottom:10px">Il vincitore lo decidiamo insieme, ma non lo scegli tu: ti faccio delle domande e il resto lo calcola l\'app. <b>Sarà una sorpresa.</b></p>'
-      + '<ol class="goty-how"><li><b>I 10 più letti.</b> Entrano in gara i '+BOTY_TOP+' libri a cui hai dedicato più tempo nell\'anno (sessioni di Time to Read più le ore vecchie che hai segnato come lette quell\'anno).</li>'
-      + '<li><b>Nomination.</b> Rispondi a '+NOM_Q.length+' domande scegliendo i libri: unendo le risposte con il tempo, i giorni di lettura, i finiti e la lettura in compagnia, l\'app sceglie i '+BOTY_NOM+' nominati.</li>'
+      + '<ol class="goty-how"><li><b>I 10 più letti.</b> Entrano in gara i '+BOTY_TOP+' '+kn()+' a cui hai dedicato più tempo nell\'anno (sessioni di Time to Read più le ore vecchie che hai segnato come lette quell\'anno).</li>'
+      + '<li><b>Nomination.</b> Rispondi a '+NOM_Q.length+' domande scegliendo i '+kn()+': unendo le risposte con il tempo, i giorni di lettura, i finiti e la lettura in compagnia, l\'app sceglie i '+BOTY_NOM+' nominati.</li>'
       + '<li><b>Finale.</b> Dai un voto da 1 a 5 ai nominati su '+FIN_Q.length+' domande (passione, emozione, voglia di rileggerlo, sorpresa, memorabilità).</li>'
       + '<li><b>Verdetto.</b> Il punteggio finale mescola le tue risposte con i dati di lettura. Poi il "rullo di tamburi" e il vincitore!</li></ol>'
       + (c.length>=2 ? '<div class="empty-mini" style="margin-bottom:6px">In gara per ora ('+c.length+'): '+c.map(x=>esc(x.name)+' <small style="opacity:.6">'+fmtDur(x.yMin)+'</small>').join(' · ')+'</div><button type="button" class="pixel-btn btn-add" onclick="gotyStart()">🎬 Inizia la cerimonia</button>'
-          : '<div class="empty-mini">Per iniziare servono almeno 2 libri con sessioni nel '+gotyYear+'. Registra le tue letture in Time to Read (pulsante verde in alto a destra)!</div>')
+          : '<div class="empty-mini">Per iniziare servono almeno 2 '+kn()+' con sessioni nel '+gotyYear+'. Registra le tue letture in Time to Read (pulsante verde in alto a destra)!</div>')
       + '</div>';
     return;
   }
   const chips = (sel) => st.cands.map((c,i)=>'<button type="button" class="gq-chip'+(sel.includes(i)?' on':'')+'" onclick="gotyToggle('+i+')"><span class="mk">'+(sel.includes(i)?'✔':'')+'</span>'+gname(c)+'<em>'+fmtDur(c.yMin)+'</em></button>').join('');
   if (st.stage==='nom') {
     const q = NOM_Q[st.step], sel = st.picks[q.id]||[];
-    box.innerHTML = '<div class="extra-box">'+bar(st.step, NOM_Q.length, 'Domanda')+'<div class="goty-q">'+q.t+'</div><div class="empty-mini">Scegli da 1 a '+gotyMaxPicks(st)+' libri.</div><div class="gq-list">'+chips(sel)+'</div>'+nav(st.step>0, st.step<NOM_Q.length-1?'Avanti ▶':'🎬 Rivela i nominati')+'</div>';
+    box.innerHTML = '<div class="extra-box">'+bar(st.step, NOM_Q.length, 'Domanda')+'<div class="goty-q">'+q.t+'</div><div class="empty-mini">Scegli da 1 a '+gotyMaxPicks(st)+' '+kn()+'.</div><div class="gq-list">'+chips(sel)+'</div>'+nav(st.step>0, st.step<NOM_Q.length-1?'Avanti ▶':'🎬 Rivela i nominati')+'</div>';
   } else if (st.stage==='nominees') {
     box.innerHTML = '<div class="extra-box"><div class="goty-big">🎬 I nominati al BOTY '+gotyYear+'</div><div class="empty-mini" style="text-align:center">in ordine alfabetico: nessuna classifica, per ora</div><div class="gq-list">'
       + st.nominees.map(i=>'<div class="gq-chip nom">⭐ '+gname(st.cands[i])+'</div>').join('')+'</div>'+nav(true,'Alla finale ▶')+'</div>';
@@ -1903,11 +1912,11 @@ function renderGotyCore() {
     box.innerHTML = '<div class="extra-box goty-drum"><div class="goty-big">🏆 Tutto pronto!</div><p>Le risposte sono state date. Il verdetto è calcolato: nemmeno io posso cambiarlo adesso.</p><button type="button" class="pixel-btn btn-add" onclick="gotyReveal()">🥁 Rivela il BOTY '+gotyYear+'</button></div>';
   } else {
     const w = st.cands[st.winner];
-    box.innerHTML = '<div class="extra-box goty-win"><div class="goty-conf">🎉 ✨ 🏆 ✨ 🎉</div><div class="rl-label">Book of the Year '+gotyYear+'</div><div class="goty-name">'+esc(w.name)+'</div>'
+    box.innerHTML = '<div class="extra-box goty-win"><div class="goty-conf">🎉 ✨ 🏆 ✨ 🎉</div><div class="rl-label">'+botyName()+' '+gotyYear+'</div><div class="goty-name">'+esc(w.name)+'</div>'
       + (w.platform?'<div class="chip plat" style="display:inline-block">📖 '+esc(w.platform)+'</div>':'')
       + '<div class="goty-facts"><span>⏱ '+fmtDur(w.yMin)+' nel '+gotyYear+'</span><span>📅 '+w.days+' giorni di lettura</span><span>📖 '+w.sessions+' sessioni</span>'+(w.fin?'<span>🏆 finito nell\'anno</span>':'')+'</div></div>'
       + '<div class="extra-box"><div class="add-form-title">🥈 Gli altri nominati</div>'+st.ranking.slice(1).map((i,n)=>'<div class="hbar"><span class="nm">'+(n+2)+'° '+gname(st.cands[i])+'</span></div>').join('')
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="pixel-btn btn-add" onclick="openWrapped(gotyYear)">🎁 Crea il Wrapped</button><button type="button" class="pixel-btn btn-ghost" onclick="gotyReset()">🔄 Rifai la cerimonia</button></div></div>';
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="pixel-btn btn-add" onclick="openWrapped(gotyYear)" style="'+(gotyKind==='fumetto'?'display:none':'')+'">🎁 Crea il Wrapped</button><button type="button" class="pixel-btn btn-ghost" onclick="gotyReset()">🔄 Rifai la cerimonia</button></div></div>';
   }
 }
 
@@ -2064,20 +2073,21 @@ function top3Set(i, val, year) {
 }
 function top3Selects(year, ctx) {
   const cur = data.top3[year] || [], medals = ['🥇','🥈','🥉'];
-  const opts = data.manage.slice().sort((a,b)=>a.name.localeCompare(b.name,'it')).map(g=>[g.id, g.name+(g.platform?' ('+g.platform+')':'')]);
+  const kd = /-fumetto$/.test(year) ? 'fumetto' : 'libro';
+  const opts = data.manage.filter(g => kindOf(g)===kd || cur.includes(g.id)).sort((a,b)=>a.name.localeCompare(b.name,'it')).map(g=>[g.id, g.name+(g.platform?' ('+g.platform+')':'')]);
   return '<div style="display:grid;gap:8px">' + medals.map((m,i)=>'<div style="display:flex;gap:8px;align-items:center"><span style="font-size:1.4em">'+m+'</span><select class="filter-select" style="flex:1;min-width:0;width:100%;max-width:100%" onchange="top3Set('+i+',this.value'+(ctx?",'"+year+"'":'')+')"><option value="">— scegli —</option>'
     + opts.map(o=>'<option value="'+o[0]+'"'+(cur[i]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('') + '</select></div>').join('') + '</div>';
 }
 let podOpen = false;
 function renderPodium() {
   const box = document.getElementById('goty-podium'); if (!box) return;
-  const y = gotyYear, t = top3Games(y), any = t.some(Boolean);
+  const y = gotyYear, ky = gk(y), t = top3Games(ky), any = t.some(Boolean);
   const col = (i, h, cls) => { const g = t[i]; return '<div class="pod-col"><div class="pod-name">'+(g?esc(g.name):'<span style="opacity:.4">—</span>')+'</div><div class="pod-blk '+cls+'" style="height:'+h+'px">'+['🥇','🥈','🥉'][i]+'<b>'+(i+1)+'</b></div></div>'; };
-  box.innerHTML = '<div class="extra-box'+(t[0]?' goty-win':'')+'" style="margin-top:12px"><div class="rl-label" style="text-align:center">⭐ Il mio preferito del '+y+'</div>'
+  box.innerHTML = '<div class="extra-box'+(t[0]?' goty-win':'')+'" style="margin-top:12px"><div class="rl-label" style="text-align:center">⭐ '+(gotyKind==='fumetto'?'Il mio fumetto preferito':'Il mio preferito')+' del '+y+'</div>'
     + (t[0] ? '<div class="goty-name">'+esc(t[0].name)+'</div>' : '<p style="text-align:center;color:var(--dim)">Scegli la tua top 3: il podio si costruisce da solo.</p>')
     + (any ? '<div class="podium">'+col(1,90,'p2')+col(0,130,'p1')+col(2,66,'p3')+'</div>' : '')
-    + '<details style="margin-top:12px"'+(any&&!podOpen?'':' open')+' ontoggle="podOpen=this.open"><summary style="cursor:pointer;color:var(--accent)">✏️ '+(any?'Cambia la mia top 3':'Scegli la mia top 3')+'</summary><div style="margin-top:10px">'+top3Selects(y,true)+'</div></details>'
-    + (any ? '<div style="margin-top:12px"><button type="button" class="pixel-btn btn-add" onclick="openWrapped(gotyYear)">🎁 Crea il Wrapped</button></div>' : '') + '</div>';
+    + '<details style="margin-top:12px"'+(any&&!podOpen?'':' open')+' ontoggle="podOpen=this.open"><summary style="cursor:pointer;color:var(--accent)">✏️ '+(any?'Cambia la mia top 3':'Scegli la mia top 3')+'</summary><div style="margin-top:10px">'+top3Selects(ky,true)+'</div></details>'
+    + (any && gotyKind!=='fumetto' ? '<div style="margin-top:12px"><button type="button" class="pixel-btn btn-add" onclick="openWrapped(gotyYear)">🎁 Crea il Wrapped</button></div>' : '') + '</div>';
 }
 function renderTop3Box(year) {
   document.getElementById('wr-top3').innerHTML = '<h3>⭐ LA MIA TOP 3 DEL '+year+'</h3>'+top3Selects(year,false);
