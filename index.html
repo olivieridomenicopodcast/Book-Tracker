@@ -864,7 +864,7 @@
         </div>
         <div class="form-group" style="min-width:140px;flex:0;">
           <label>Stato</label>
-          <select id="manage-status"><option value="todo">📌 Da iniziare</option><option value="standby">⏸ In pausa (iniziato, fermo)</option><option value="postgame">📝 Da recensire</option><option value="run2wait">⏳ Da rileggere</option><option value="run2play">🔁 Rilettura in corso</option><option value="playing">▶ Ci sto leggendo</option><option value="finished">🏆 Finito</option><option value="dropped">✖ Abbandonato</option></select>
+          <select id="manage-status"><option value="todo">📌 Da iniziare</option><option value="standby">⏸ In pausa (iniziato, fermo)</option><option value="postgame">📝 Da recensire</option><option value="run2wait">⏳ Da rileggere</option><option value="run2play">🔁 Rilettura in corso</option><option value="playing">▶ Lettura in corso</option><option value="finished">🏆 Finito</option><option value="dropped">✖ Abbandonato</option></select>
         </div>
       </div>
       <div class="form-row">
@@ -2695,11 +2695,11 @@ function renderManage() {
   const items = [...data.manage].sort(byStatus);
   list.innerHTML = items.map(function(g) {
     const S = STATUS[g.status];
-    const hint = g.status==='playing' ? 'Clicca per mettere in in pausa' : g.status==='standby' || g.status==='todo' || g.status==='run2wait' ? 'Clicca: ci sto leggendo' : 'Clicca per riprenderlo';
-    const badge = '<span class="badge '+S.badge+' play-toggle" title="'+hint+'" onclick="toggleManagePlaying('+g.id+')">'+STATUS_ICON[g.status]+' '+(g.status==='playing'?'Ci sto leggendo':S.label)+'</span>';
+    const hint = g.status==='playing' ? 'Clicca per mettere in in pausa' : g.status==='standby' || g.status==='todo' || g.status==='run2wait' ? 'Clicca: lo sto leggendo' : 'Clicca per riprenderlo';
+    const badge = '<span class="badge '+S.badge+' play-toggle" title="'+hint+'" onclick="toggleManagePlaying('+g.id+')">'+STATUS_ICON[g.status]+' '+(g.status==='playing'?'Lettura in corso':S.label)+'</span>';
     const hrsTag = hrs(g) ? '<span class="chip hours-tag" style="color:var(--green);border-color:var(--green);background:transparent">⏱ '+fmtH(hrs(g))+'</span>' : '';
     const quick = '<select class="status-sel" title="Cambia stato" onchange="setStatus('+g.id+',this.value)">'
-      + Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(g.status===k?' selected':'')+'>'+STATUS_ICON[k]+' '+(k==='playing'?'Ci sto leggendo':STATUS[k].label)+'</option>').join('') + '</select>';
+      + Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(g.status===k?' selected':'')+'>'+STATUS_ICON[k]+' '+(k==='playing'?'Lettura in corso':STATUS[k].label)+'</option>').join('') + '</select>';
     const auth = g.author ? '<span class="chip plat" style="color:var(--accent);border-color:var(--accent)">✍️ '+esc(g.author)+'</span>' : '';
     const plat = g.platform ? '<span class="chip plat">📖 '+esc(g.platform)+'</span>' : '';
     const tags = parseTags(g.when).map(t=>'<span class="chip">⏰ '+esc(t)+'</span>').join('');
