@@ -1,0 +1,15 @@
+{
+  "name": "Niky's Book Tracker",
+  "short_name": "BookTracker",
+  "description": "Traccia i libri che aspetti, che hai, che stai leggendo e le tue maratone di lettura",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f1e",
+  "theme_color": "#4de3ff",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["books", "utilities", "productivity"]
+}
