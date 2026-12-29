@@ -9,15 +9,395 @@
       "status": "playing",
       "playing": true,
       "when": "",
-      "hours": 0,
+      "hours": 2.73,
       "rating": 0,
       "endDate": "",
       "withOthers": false,
       "partners": "",
       "statusAt": "2026-12-28",
       "onlyYear": "",
-      "hoursYear": {},
+      "hoursYear": {
+        "2026": 2.73
+      },
       "kind": "libro"
+    },
+    {
+      "id": 1798488769365,
+      "name": "A Mani Nude",
+      "statusAt": "2026-12-28",
+      "author": "Paola Barbato",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488776678,
+      "name": "Artemis",
+      "statusAt": "2026-12-28",
+      "author": "Andy Weir",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488783310,
+      "name": "Blackwater - La piena",
+      "statusAt": "2026-12-28",
+      "author": "",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488795443,
+      "name": "Cuore Capovolto",
+      "statusAt": "2026-12-28",
+      "author": "Paola Barbato",
+      "platform": "Cartaceo",
+      "status": "standby",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488800412,
+      "name": "Dimentica il Mio Nome",
+      "statusAt": "2026-12-28",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "status": "todo",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "kind": "fumetto",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488809464,
+      "name": "Dodici",
+      "statusAt": "2026-12-28",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "status": "playing",
+      "playing": true,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "kind": "fumetto",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488836137,
+      "name": "Dungeon Crawler Carl",
+      "statusAt": "2026-12-28",
+      "author": "Matt Dinniman",
+      "platform": "Cartaceo",
+      "status": "playing",
+      "playing": true,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488844132,
+      "name": "Io so chi sei",
+      "statusAt": "2026-12-28",
+      "author": "Paola Barbato",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488848136,
+      "name": "La Profezia Dell'armadillo",
+      "statusAt": "2026-12-28",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "fumetto",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488851247,
+      "name": "Ogni Maledetto Lunedì (su due)",
+      "statusAt": "2026-12-28",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "fumetto",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488854334,
+      "name": "Operazione Vulcano",
+      "statusAt": "2026-12-28",
+      "author": "Jack Du Brul",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488857911,
+      "name": "Orbit Orbit",
+      "statusAt": "2026-12-28",
+      "author": "Caparezza",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "fumetto",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488861174,
+      "name": "Project Hail Mary",
+      "statusAt": "2026-12-28",
+      "author": "Andy Weir",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488865889,
+      "name": "Shogun",
+      "statusAt": "2026-12-28",
+      "author": "James Clavell",
+      "platform": "Cartaceo",
+      "status": "standby",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488872501,
+      "name": "Snow Crash",
+      "statusAt": "2026-12-28",
+      "author": "Neal Stephenson",
+      "platform": "Cartaceo",
+      "status": "dropped",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488875646,
+      "name": "Strane Case",
+      "statusAt": "2026-12-28",
+      "author": "Uketsu",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488882671,
+      "name": "Strani Disegni",
+      "statusAt": "2026-12-28",
+      "author": "Uketsu",
+      "platform": "Cartaceo",
+      "status": "playing",
+      "playing": true,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488888035,
+      "name": "The Martian",
+      "statusAt": "2026-12-28",
+      "author": "Andy Weir",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488893207,
+      "name": "Un Polpo Alla Gola",
+      "statusAt": "2026-12-28",
+      "author": "Zerocalcare",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "fumetto",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488898646,
+      "name": "Vengo a Prenderti",
+      "statusAt": "2026-12-28",
+      "author": "Paola Barbato",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
+    },
+    {
+      "id": 1798488902067,
+      "name": "Zoo",
+      "statusAt": "2026-12-28",
+      "author": "Paola Barbato",
+      "platform": "Cartaceo",
+      "status": "finished",
+      "playing": false,
+      "when": "",
+      "hours": 0,
+      "rating": 0,
+      "endDate": "2026-12-28",
+      "withOthers": false,
+      "partners": "",
+      "kind": "libro",
+      "onlyYear": "",
+      "hoursYear": {}
     }
   ],
   "binge": [],
@@ -52,7 +432,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487475013,
@@ -67,7 +448,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487498694,
@@ -82,7 +464,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487570341,
@@ -97,7 +480,8 @@
       "format": "Tascabile",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487621977,
@@ -112,7 +496,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487719931,
@@ -127,7 +512,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487764464,
@@ -142,7 +528,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "Autografata da Paola a Pesaro",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798487885578,
@@ -157,7 +544,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798488053075,
@@ -172,7 +560,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798488086566,
@@ -187,7 +576,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798488290451,
@@ -202,7 +592,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "Regalo di Erika",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798488313513,
@@ -217,7 +608,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798488456793,
@@ -232,7 +624,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "",
-      "kind": "libro"
+      "kind": "libro",
+      "subcat": ""
     },
     {
       "id": 1798488511825,
@@ -247,7 +640,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "fumetto"
+      "kind": "fumetto",
+      "subcat": ""
     },
     {
       "id": 1798488531340,
@@ -262,7 +656,8 @@
       "format": "Brossura",
       "edition": "",
       "note": "",
-      "kind": "fumetto"
+      "kind": "fumetto",
+      "subcat": ""
     },
     {
       "id": 1798488549875,
@@ -277,7 +672,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "fumetto"
+      "kind": "fumetto",
+      "subcat": ""
     },
     {
       "id": 1798488591763,
@@ -292,7 +688,8 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "fumetto"
+      "kind": "fumetto",
+      "subcat": ""
     },
     {
       "id": 1798488661131,
@@ -307,17 +704,79 @@
       "format": "Rigida",
       "edition": "",
       "note": "",
-      "kind": "fumetto"
+      "kind": "fumetto",
+      "subcat": ""
+    },
+    {
+      "id": 1798488683313,
+      "cat": "video",
+      "srcId": null,
+      "name": "Orbit Orbit",
+      "author": "Caparezza",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "",
+      "format": "Brossura",
+      "edition": "",
+      "note": "",
+      "kind": "fumetto",
+      "subcat": ""
+    },
+    {
+      "id": 1798488712193,
+      "cat": "video",
+      "srcId": null,
+      "name": "Strani Disegni",
+      "author": "Uketsu",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "",
+      "format": "Brossura",
+      "edition": "",
+      "note": "",
+      "kind": "libro",
+      "subcat": ""
+    },
+    {
+      "id": 1798488721847,
+      "cat": "video",
+      "srcId": null,
+      "name": "Strane Case",
+      "author": "Uketsu",
+      "platform": "Cartaceo",
+      "console": "",
+      "price": 0,
+      "date": "",
+      "format": "Brossura",
+      "edition": "",
+      "note": "",
+      "kind": "libro",
+      "subcat": ""
     }
   ],
   "views": [],
-  "plays": [],
+  "plays": [
+    {
+      "id": 1798558817544,
+      "game": "Harry Potter e la Pietra Filosofale",
+      "platform": "Cartaceo",
+      "date": "2026-12-29",
+      "start": "15:35",
+      "end": "16:40",
+      "min": 54,
+      "src": "timer",
+      "pauseSec": 618,
+      "pauses": 1
+    }
+  ],
   "goty": {},
   "top3": {},
   "flags": {},
   "_meta": {
     "app": "niky-book-tracker",
     "build": 1,
-    "savedAt": "2026-12-28T20:11:04.697Z"
+    "savedAt": "2026-12-29T15:44:12.238Z"
   }
 }
